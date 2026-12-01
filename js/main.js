@@ -27,16 +27,15 @@ const CONFIG = {
   telefonoEnlace: '+51946050399',               /* formato tel: */
   correo: 'ventas@vertextech.pe',
   direccion: 'Los Cipreses 10, San Miguel, Lima',
-  horario: 'Lun-Vie 9:00 a. m. a 6:00 p. m. | Sáb 9:00 a. m. a 1:00 p. m.', /* VALIDAR CON CLIENTE */
-  /* Redes sociales: ocultas hasta que el cliente confirme las cuentas.
-     Para activarlas: redesActivas: true y revisar las URL de abajo (se muestran los íconos de la barra
-     superior y del footer, y se agrega "sameAs" al JSON-LD del inicio). */
-  redesActivas: false,
-  redes: {                                      /* VALIDAR CON CLIENTE: cuentas reales */
-    facebook: 'https://www.facebook.com/vertextech',
-    instagram: 'https://www.instagram.com/vertextech',
-    linkedin: 'https://www.linkedin.com/company/vertextech',
-    tiktok: 'https://www.tiktok.com/@vertextech'
+  horario: 'Lunes a sábado, de 8:00 a. m. a 7:00 p. m.',
+  /* Redes sociales oficiales. Con redesActivas: true se muestran los íconos de la barra superior y del footer
+     y se usa "sameAs" en el JSON-LD del inicio. Si cambia una cuenta, actualizarla también en header.html,
+     footer.html e index.html (JSON-LD) del generador. Con false se ocultan los íconos. */
+  redesActivas: true,
+  redes: {
+    facebook: 'https://www.facebook.com/share/1Morj19UuF/',
+    instagram: 'https://www.instagram.com/ver_textech',
+    tiktok: 'https://www.tiktok.com/@vertex.tech.per'
   },
   razonSocial: 'Vertex Tech Perú S.A.C.',
   ruc: '20616497546',
@@ -47,7 +46,11 @@ const CONFIG = {
     pedidoIntro: 'Hola Vertex Tech, quiero hacer este pedido:',
     pedidoCierre: 'Quedo atento a la confirmación de stock y precio final.'
   },
-  claveAlmacenamiento: 'vt-mi-pedido'
+  claveAlmacenamiento: 'vt-mi-pedido',
+  /* Catálogo de productos (tienda con productos, ficha, buscador y Mi pedido). Desactivado hasta tener el
+     catálogo de Deltron: con false, Mi pedido y el buscador no se inicializan. Para reactivarlo, ver
+     _archivo/generador/desactivado/catalogo-bloques.html. */
+  catalogoActivo: false
 };
 
 (function () {
@@ -219,10 +222,12 @@ const CONFIG = {
   });
   doc.addEventListener('click', (e) => { if (!e.target.closest('.nav__item--mega')) cerrarMegas(); });
 
-  /* ===== 7. BUSCADOR DESPLEGABLE ===== */
-  const buscador = $('#buscador');
-  const inputBuscador = $('#buscador-input');
-  const abridoresBuscador = $$('[data-abrir-buscador]');
+  /* ===== 7. BUSCADOR DESPLEGABLE =====
+     Desactivado mientras CONFIG.catalogoActivo sea false (su HTML está en _archivo/generador/desactivado/). */
+  const catalogo = CONFIG.catalogoActivo === true;
+  const buscador = catalogo ? $('#buscador') : null;
+  const inputBuscador = catalogo ? $('#buscador-input') : null;
+  const abridoresBuscador = catalogo ? $$('[data-abrir-buscador]') : [];
   function setBuscador(abrir, devolverFoco) {
     if (!buscador) return;
     buscador.hidden = !abrir;
@@ -285,7 +290,7 @@ const CONFIG = {
   }
 
   /* ===== 9. BARRA INFERIOR MÓVIL ===== */
-  $$('[data-abrir-buscar-movil]').forEach((b) => {
+  if (catalogo) $$('[data-abrir-buscar-movil]').forEach((b) => {
     b.setAttribute('role', 'button');
     b.setAttribute('aria-controls', 'menu-movil');
     b.addEventListener('click', (e) => { e.preventDefault(); abrirMenu($('#mm-buscar')); });
@@ -297,8 +302,10 @@ const CONFIG = {
     setTimeout(() => { if (!esCampoTexto(doc.activeElement)) body.classList.remove('teclado-abierto'); }, 60);
   });
 
-  /* ===== 10. MI PEDIDO ===== */
-  const panel = $('#pedido');
+  /* ===== 10. MI PEDIDO =====
+     Desactivado mientras CONFIG.catalogoActivo sea false: no se lee ni se escribe el pedido guardado,
+     no se escuchan los botones [data-agregar] y el panel no existe en el HTML. */
+  const panel = catalogo ? $('#pedido') : null;
   const fondoPedido = $('.pedido-fondo');
   let memoria = [];
   let focoPrevioPedido = null;
@@ -428,10 +435,10 @@ const CONFIG = {
       VT.abrirWhatsApp(lineas.join('\n'));
     });
   }
-  window.addEventListener('storage', (e) => { if (e.key === CONFIG.claveAlmacenamiento) renderPedido(); });
+  if (catalogo) window.addEventListener('storage', (e) => { if (e.key === CONFIG.claveAlmacenamiento) renderPedido(); });
 
   // Agregar desde cualquier botón [data-agregar] (con data-nombre y data-precio)
-  doc.addEventListener('click', (e) => {
+  if (catalogo) doc.addEventListener('click', (e) => {
     const b = e.target.closest('[data-agregar]');
     if (!b) return;
     const sel = b.dataset.cantidadDesde;
@@ -466,7 +473,7 @@ const CONFIG = {
     anim.onfinish = () => { clon.remove(); rebote(); };
   }
 
-  renderPedido();
+  if (catalogo) renderPedido();
 
   /* Esc cierra la capa superior abierta */
   doc.addEventListener('keydown', (e) => {
@@ -627,7 +634,8 @@ const CONFIG = {
     });
   });
 
-  /* ===== 14. TARJETA DE PRODUCTO (render compartido) ===== */
+  /* ===== 14. TARJETA DE PRODUCTO (render compartido) =====
+     Sin uso mientras CONFIG.catalogoActivo sea false (ninguna página carga js/productos.js). */
   VT.categoria = (id) => {
     const cats = (window.VT_CATALOGO && window.VT_CATALOGO.categorias) || [];
     return cats.find((c) => c.id === id) || { id: id, nombre: '' };

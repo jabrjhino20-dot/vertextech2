@@ -15,7 +15,7 @@
   const ESCENARIOS = {
     atencion: [
       ['usuario', 'Hola, ¿a qué hora atienden el sábado?'],
-      ['asistente', '¡Hola! Los sábados atendemos de 9:00 a. m. a 1:00 p. m. ¿Te ayudo con algo más?'],
+      ['asistente', '¡Hola! El sábado atendemos de 8:00 a. m. a 7:00 p. m., igual que de lunes a viernes. ¿Te ayudo con algo más?'],
       ['usuario', 'Quiero cotizar 3 impresoras para la oficina.'],
       ['asistente', 'Perfecto. ¿Las necesitas para documentos en blanco y negro o a color? Con eso te paso opciones y precios, y si quieres te contacta un asesor.']
     ],

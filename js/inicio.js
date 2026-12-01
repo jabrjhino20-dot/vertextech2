@@ -291,7 +291,9 @@
     seccion.classList.add('convergencia--entrada');
   })();
 
-  /* ===== 3. CARRUSEL DE DESTACADOS ===== */
+  /* ===== 3. CARRUSEL DE DESTACADOS =====
+     Inactivo mientras CONFIG.catalogoActivo sea false: el carrusel se retiró del inicio y no se carga
+     js/productos.js, así que este bloque termina en la primera línea. */
   (function destacados() {
     const pista = $('[data-destacados]');
     const cat = window.VT_CATALOGO;

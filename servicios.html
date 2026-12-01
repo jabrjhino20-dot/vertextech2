@@ -46,7 +46,6 @@
     <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2.5H8V14h2.5v6.5H14V14h2.3l.7-3.5h-3V8.6c0-.3.2-.6.5-.6z"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.6v.01M11.5 16.5v-6M11.5 13.2a2.6 2.6 0 0 1 5.2 0v3.3"/></symbol>
     <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5M14 3.5c.4 2.6 2.2 4.3 5 4.6"/></symbol>
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 18.7z"/><path d="M9.3 8.3c.3-.4.8-.5 1.1-.3l.9 1.9-.7.9c.5 1.1 1.4 2 2.5 2.5l.9-.7 1.9.9c.2.3.1.8-.3 1.1-.7.5-1.6.6-2.4.3a8 8 0 0 1-4.2-4.2c-.3-.8-.2-1.7.3-2.4z"/></symbol>
     <!-- Glifo oficial de WhatsApp (sin modificar): solo en el botón flotante y la barra inferior móvil -->
@@ -110,8 +109,7 @@
     <!-- === Barra superior === -->
     <div class="topbar">
       <div class="contenedor topbar__inner">
-        <!-- EJEMPLO: REEMPLAZAR (horario) -->
-        <p class="topbar__horario"><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg>Lun-Vie 9:00 a. m. a 6:00 p. m. | Sáb 9:00 a. m. a 1:00 p. m.</p>
+        <p class="topbar__horario"><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg>Lunes a sábado, de 8:00 a. m. a 7:00 p. m.</p>
         <!-- Avisos rotativos (solo móvil) -->
         <ul class="topbar__avisos" aria-label="Avisos">
           <li class="activo">Garantía real en cada equipo</li>
@@ -120,12 +118,11 @@
           <li>Planes de soporte mensual</li>
           <!-- FIN [NUEVO] aviso planes -->
         </ul>
-        <!-- Redes: ocultas hasta CONFIG.redesActivas = true (js/main.js). VALIDAR CON CLIENTE las cuentas -->
+        <!-- Redes oficiales (se muestran con CONFIG.redesActivas = true en js/main.js) -->
         <ul class="redes" aria-label="Redes sociales">
-          <li><a href="https://www.facebook.com/vertextech" target="_blank" rel="noopener" aria-label="Facebook de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
-          <li><a href="https://www.instagram.com/vertextech" target="_blank" rel="noopener" aria-label="Instagram de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
-          <li><a href="https://www.linkedin.com/company/vertextech" target="_blank" rel="noopener" aria-label="LinkedIn de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-          <li><a href="https://www.tiktok.com/@vertextech" target="_blank" rel="noopener" aria-label="TikTok de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+          <li><a href="https://www.facebook.com/share/1Morj19UuF/" target="_blank" rel="noopener" aria-label="Facebook de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+          <li><a href="https://www.instagram.com/ver_textech" target="_blank" rel="noopener" aria-label="Instagram de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@vertex.tech.per" target="_blank" rel="noopener" aria-label="TikTok de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
         </ul>
       </div>
     </div>
@@ -134,9 +131,8 @@
     <header class="header">
       <div class="contenedor header__inner">
         <a class="logo" href="index.html">
-          <!-- Logo oficial (img/logo-color.png). El header va sobre índigo: se muestra en su versión blanca del manual
-               con la clase logo__img--blanco. Si el cliente entrega img/logo-blanco.svg, usarlo y quitar la clase. -->
-          <img class="logo__img logo__img--blanco" src="img/logo-color.png" alt="Vertex Tech" width="208" height="44">
+          <!-- Logo oficial: versión blanca (img/logo-blanco.svg) porque el header va sobre índigo -->
+          <img class="logo__img" src="img/logo-blanco.svg" alt="Vertex Tech" width="401" height="99">
         </a>
 
         <nav class="nav" aria-label="Menú principal">
@@ -150,36 +146,35 @@
                     <div>
                       <p class="mega__titulo">Categorías</p>
                       <ul class="mega__lista mega__lista--2col">
-                        <li><a href="tienda.html?categoria=laptops"><svg class="icono" aria-hidden="true"><use href="#i-laptop"/></svg>Laptops y computadoras</a></li>
-                        <li><a href="tienda.html?categoria=servidores"><svg class="icono" aria-hidden="true"><use href="#i-servidor"/></svg>Servidores</a></li>
-                        <li><a href="tienda.html?categoria=impresoras"><svg class="icono" aria-hidden="true"><use href="#i-impresora"/></svg>Impresoras</a></li>
-                        <li><a href="tienda.html?categoria=monitores-perifericos"><svg class="icono" aria-hidden="true"><use href="#i-monitor"/></svg>Monitores y periféricos</a></li>
-                        <li><a href="tienda.html?categoria=redes"><svg class="icono" aria-hidden="true"><use href="#i-red"/></svg>Redes y conectividad</a></li>
-                        <li><a href="tienda.html?categoria=accesorios"><svg class="icono" aria-hidden="true"><use href="#i-auricular"/></svg>Accesorios</a></li>
+                        <li><a href="tienda.html#laptops"><svg class="icono" aria-hidden="true"><use href="#i-laptop"/></svg>Laptops y computadoras</a></li>
+                        <li><a href="tienda.html#servidores"><svg class="icono" aria-hidden="true"><use href="#i-servidor"/></svg>Servidores</a></li>
+                        <li><a href="tienda.html#impresoras"><svg class="icono" aria-hidden="true"><use href="#i-impresora"/></svg>Impresoras</a></li>
+                        <li><a href="tienda.html#monitores-perifericos"><svg class="icono" aria-hidden="true"><use href="#i-monitor"/></svg>Monitores y periféricos</a></li>
+                        <li><a href="tienda.html#redes"><svg class="icono" aria-hidden="true"><use href="#i-red"/></svg>Redes y conectividad</a></li>
+                        <li><a href="tienda.html#accesorios"><svg class="icono" aria-hidden="true"><use href="#i-auricular"/></svg>Accesorios</a></li>
                         <!-- INICIO [NUEVO: VALIDAR CON CLIENTE] categoría licencias -->
-                        <li><a href="tienda.html?categoria=licencias"><svg class="icono" aria-hidden="true"><use href="#i-llave"/></svg>Licencias y software</a></li>
+                        <li><a href="tienda.html#licencias"><svg class="icono" aria-hidden="true"><use href="#i-llave"/></svg>Licencias y software</a></li>
                         <!-- FIN [NUEVO] categoría licencias -->
                         <!-- INICIO [NUEVO: VALIDAR CON CLIENTE] categoría videovigilancia -->
-                        <li><a href="tienda.html?categoria=videovigilancia"><svg class="icono" aria-hidden="true"><use href="#i-camara"/></svg>Videovigilancia</a></li>
+                        <li><a href="tienda.html#videovigilancia"><svg class="icono" aria-hidden="true"><use href="#i-camara"/></svg>Videovigilancia</a></li>
                         <!-- FIN [NUEVO] categoría videovigilancia -->
                         <!-- INICIO [NUEVO: VALIDAR CON CLIENTE] categoría energía -->
-                        <li><a href="tienda.html?categoria=energia"><svg class="icono" aria-hidden="true"><use href="#i-rayo"/></svg>Energía: UPS y estabilizadores</a></li>
+                        <li><a href="tienda.html#energia"><svg class="icono" aria-hidden="true"><use href="#i-rayo"/></svg>Energía: UPS y estabilizadores</a></li>
                         <!-- FIN [NUEVO] categoría energía -->
                         <!-- INICIO [NUEVO: VALIDAR CON CLIENTE] categoría puntos de venta -->
-                        <li><a href="tienda.html?categoria=puntos-de-venta"><svg class="icono" aria-hidden="true"><use href="#i-pos"/></svg>Puntos de venta</a></li>
+                        <li><a href="tienda.html#puntos-de-venta"><svg class="icono" aria-hidden="true"><use href="#i-pos"/></svg>Puntos de venta</a></li>
                         <!-- FIN [NUEVO] categoría puntos de venta -->
                       </ul>
                       <a class="mega__todo" href="tienda.html">Ver toda la tienda<svg class="icono icono--sm" aria-hidden="true"><use href="#i-flecha"/></svg></a>
                     </div>
-                    <!-- EJEMPLO: REEMPLAZAR (producto destacado del mes; debe existir en js/productos.js) -->
-                    <a class="mega__destacado" href="producto.html?id=laptop-empresarial-14">
-                      <span class="mega__destacado-img" aria-hidden="true">
-                        <svg viewBox="0 0 240 160" fill="none"><rect x="52" y="30" width="136" height="88" rx="8" fill="#FFFFFF" stroke="#1B2A6B" stroke-width="4"/><rect x="62" y="40" width="116" height="68" rx="3" fill="#1B2A6B"/><path d="M70 92l24-20 18 12 22-26 30 34" fill="none" stroke="#00B8D9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 124h180l-12 12H42z" fill="#1B2A6B"/></svg>
-                      </span>
-                      <span class="etiqueta etiqueta--destacado">Destacado</span>
-                      <span class="mega__destacado-nombre">Laptop empresarial 14 pulgadas</span>
-                      <span class="mega__destacado-precio">S/ 3,499.00 <small>precio referencial</small></span>
-                    </a>
+                    <!-- Producto destacado desactivado hasta el catálogo de Deltron (ver _archivo/generador/desactivado/) -->
+                    <div class="mega__resaltes">
+                      <a class="mega__resalte" href="https://wa.me/51946050399?text=Hola%20Vertex%20Tech%2C%20quiero%20cotizar%20equipos%20para%20mi%20empresa." data-wa="Hola Vertex Tech, quiero cotizar equipos para mi empresa." target="_blank" rel="noopener">
+                        <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                        <span class="mega__resalte-titulo">Cotiza por WhatsApp</span>
+                        <span class="mega__resalte-texto">Dinos qué equipo necesitas y te enviamos opciones y precio.</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -275,26 +270,12 @@
         </nav>
 
         <div class="header__acciones">
-          <!-- Sin JS, la lupa y Mi pedido llevan a la tienda -->
-          <a class="accion accion--buscar" href="tienda.html" data-abrir-buscador aria-label="Buscar productos"><svg class="icono" aria-hidden="true"><use href="#i-buscar"/></svg></a>
-          <a class="accion accion--pedido" href="tienda.html" data-abrir-pedido aria-label="Mi pedido"><svg class="icono" aria-hidden="true"><use href="#i-pedido"/></svg><span class="contador-pedido" data-contador-pedido data-vacio>0</span></a>
+          <!-- Buscador y Mi pedido desactivados hasta el catálogo de Deltron (ver _archivo/generador/desactivado/) -->
           <a class="btn btn--primario btn--sm header__cta" href="contacto.html">Cotizar ahora</a>
           <a class="accion accion--menu" href="#menu-movil" data-abrir-menu aria-label="Abrir menú"><svg class="icono" aria-hidden="true"><use href="#i-menu"/></svg></a>
         </div>
       </div>
 
-      <!-- Buscador desplegable (escritorio y tablet) -->
-      <div class="buscador" id="buscador" hidden>
-        <div class="contenedor">
-          <form class="buscador__form" action="tienda.html" method="get" role="search">
-            <label class="sr-only" for="buscador-input">Buscar productos</label>
-            <svg class="icono" aria-hidden="true"><use href="#i-buscar"/></svg>
-            <input id="buscador-input" name="buscar" type="search" placeholder="Busca laptops, impresoras, routers…" autocomplete="off">
-            <button class="btn btn--primario btn--sm" type="submit">Buscar</button>
-            <button class="buscador__cerrar" type="button" data-cerrar-buscador aria-label="Cerrar buscador"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
-          </form>
-        </div>
-      </div>
     </header>
   </div>
 
@@ -303,32 +284,26 @@
     <div class="menu-movil__cabecera">
       <a class="logo" href="index.html">
         <!-- Logo oficial en versión blanca (fondo índigo) -->
-        <img class="logo__img logo__img--blanco" src="img/logo-color.png" alt="Vertex Tech" width="208" height="44">
+        <img class="logo__img" src="img/logo-blanco.svg" alt="Vertex Tech" width="401" height="99">
       </a>
       <a class="accion" href="#" data-cerrar-menu aria-label="Cerrar menú"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></a>
     </div>
-    <form class="menu-movil__buscar" action="tienda.html" method="get" role="search">
-      <label class="sr-only" for="mm-buscar">Buscar productos</label>
-      <svg class="icono" aria-hidden="true"><use href="#i-buscar"/></svg>
-      <input id="mm-buscar" name="buscar" type="search" placeholder="Buscar productos" autocomplete="off">
-      <button class="btn btn--primario btn--sm" type="submit">Buscar</button>
-    </form>
     <ul class="menu-movil__lista">
       <li style="--i:0">
         <button class="menu-movil__boton" type="button" data-acordeon aria-expanded="false" aria-controls="mm-tienda">Tienda<svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg></button>
         <ul class="menu-movil__sub" id="mm-tienda">
           <li><a href="tienda.html">Ver toda la tienda</a></li>
-          <li><a href="tienda.html?categoria=laptops">Laptops y computadoras</a></li>
-          <li><a href="tienda.html?categoria=servidores">Servidores</a></li>
-          <li><a href="tienda.html?categoria=impresoras">Impresoras</a></li>
-          <li><a href="tienda.html?categoria=monitores-perifericos">Monitores y periféricos</a></li>
-          <li><a href="tienda.html?categoria=redes">Redes y conectividad</a></li>
-          <li><a href="tienda.html?categoria=accesorios">Accesorios</a></li>
+          <li><a href="tienda.html#laptops">Laptops y computadoras</a></li>
+          <li><a href="tienda.html#servidores">Servidores</a></li>
+          <li><a href="tienda.html#impresoras">Impresoras</a></li>
+          <li><a href="tienda.html#monitores-perifericos">Monitores y periféricos</a></li>
+          <li><a href="tienda.html#redes">Redes y conectividad</a></li>
+          <li><a href="tienda.html#accesorios">Accesorios</a></li>
           <!-- INICIO [NUEVO: VALIDAR CON CLIENTE] categorías nuevas (móvil) -->
-          <li><a href="tienda.html?categoria=licencias">Licencias y software</a></li>
-          <li><a href="tienda.html?categoria=videovigilancia">Videovigilancia</a></li>
-          <li><a href="tienda.html?categoria=energia">Energía: UPS y estabilizadores</a></li>
-          <li><a href="tienda.html?categoria=puntos-de-venta">Puntos de venta</a></li>
+          <li><a href="tienda.html#licencias">Licencias y software</a></li>
+          <li><a href="tienda.html#videovigilancia">Videovigilancia</a></li>
+          <li><a href="tienda.html#energia">Energía: UPS y estabilizadores</a></li>
+          <li><a href="tienda.html#puntos-de-venta">Puntos de venta</a></li>
           <!-- FIN [NUEVO] categorías nuevas (móvil) -->
         </ul>
       </li>
@@ -702,15 +677,14 @@
       <div class="footer__marca">
         <a class="logo" href="index.html">
           <!-- Logo oficial en versión blanca (fondo índigo) -->
-          <img class="logo__img logo__img--blanco" src="img/logo-color.png" alt="Vertex Tech" width="208" height="44" loading="lazy">
+          <img class="logo__img" src="img/logo-blanco.svg" alt="Vertex Tech" width="401" height="99" loading="lazy">
         </a>
         <p>Equipos, soporte, protección e inteligencia artificial para pymes de Lima. La seguridad de un proveedor de primer nivel, con trato cercano.</p>
-        <!-- Redes: ocultas hasta CONFIG.redesActivas = true (js/main.js). VALIDAR CON CLIENTE las cuentas -->
+        <!-- Redes oficiales (se muestran con CONFIG.redesActivas = true en js/main.js) -->
         <ul class="redes redes--footer" aria-label="Redes sociales">
-          <li><a href="https://www.facebook.com/vertextech" target="_blank" rel="noopener" aria-label="Facebook de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
-          <li><a href="https://www.instagram.com/vertextech" target="_blank" rel="noopener" aria-label="Instagram de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
-          <li><a href="https://www.linkedin.com/company/vertextech" target="_blank" rel="noopener" aria-label="LinkedIn de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-          <li><a href="https://www.tiktok.com/@vertextech" target="_blank" rel="noopener" aria-label="TikTok de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+          <li><a href="https://www.facebook.com/share/1Morj19UuF/" target="_blank" rel="noopener" aria-label="Facebook de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+          <li><a href="https://www.instagram.com/ver_textech" target="_blank" rel="noopener" aria-label="Instagram de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@vertex.tech.per" target="_blank" rel="noopener" aria-label="TikTok de Vertex Tech"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
         </ul>
       </div>
 
@@ -743,29 +717,29 @@
       <nav class="footer__col" aria-labelledby="f-tienda">
         <h2 id="f-tienda">Tienda</h2>
         <ul>
-          <li><a href="tienda.html?categoria=laptops">Laptops y computadoras</a></li>
-          <li><a href="tienda.html?categoria=servidores">Servidores</a></li>
-          <li><a href="tienda.html?categoria=impresoras">Impresoras</a></li>
-          <li><a href="tienda.html?categoria=monitores-perifericos">Monitores y periféricos</a></li>
-          <li><a href="tienda.html?categoria=redes">Redes y conectividad</a></li>
-          <li><a href="tienda.html?categoria=accesorios">Accesorios</a></li>
+          <li><a href="tienda.html#laptops">Laptops y computadoras</a></li>
+          <li><a href="tienda.html#servidores">Servidores</a></li>
+          <li><a href="tienda.html#impresoras">Impresoras</a></li>
+          <li><a href="tienda.html#monitores-perifericos">Monitores y periféricos</a></li>
+          <li><a href="tienda.html#redes">Redes y conectividad</a></li>
+          <li><a href="tienda.html#accesorios">Accesorios</a></li>
           <!-- INICIO [NUEVO: VALIDAR CON CLIENTE] footer categorías nuevas -->
-          <li><a href="tienda.html?categoria=licencias">Licencias y software</a></li>
-          <li><a href="tienda.html?categoria=videovigilancia">Videovigilancia</a></li>
-          <li><a href="tienda.html?categoria=energia">Energía</a></li>
-          <li><a href="tienda.html?categoria=puntos-de-venta">Puntos de venta</a></li>
+          <li><a href="tienda.html#licencias">Licencias y software</a></li>
+          <li><a href="tienda.html#videovigilancia">Videovigilancia</a></li>
+          <li><a href="tienda.html#energia">Energía</a></li>
+          <li><a href="tienda.html#puntos-de-venta">Puntos de venta</a></li>
           <!-- FIN [NUEVO] footer categorías nuevas -->
         </ul>
       </nav>
 
       <div class="footer__col">
         <h2>Contacto</h2>
-        <!-- Datos de contacto reales. Horario: VALIDAR CON CLIENTE -->
+        <!-- Datos de contacto reales -->
         <ul class="footer__contacto">
           <li><svg class="icono" aria-hidden="true"><use href="#i-ubicacion"/></svg><span>Los Cipreses 10, San Miguel, Lima</span></li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg><a href="tel:+51946050399" data-config="telefono">+51 946 050 399</a></li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-correo"/></svg><a href="mailto:ventas@vertextech.pe" data-config="correo">ventas@vertextech.pe</a></li>
-          <li><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg><span>Lun-Vie 9:00 a. m. a 6:00 p. m.<br>Sáb 9:00 a. m. a 1:00 p. m.</span></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg><span>Lunes a sábado, de 8:00 a. m. a 7:00 p. m.</span></li>
         </ul>
       </div>
     </div>
@@ -792,34 +766,12 @@
     </div>
   </footer>
 
-  <!-- === Mi pedido (panel lateral; lo gestiona js/main.js) === -->
-  <div class="pedido-fondo" data-cerrar-pedido hidden></div>
-  <aside class="pedido" id="pedido" role="dialog" aria-modal="true" aria-labelledby="pedido-titulo" hidden>
-    <div class="pedido__cabecera">
-      <h2 id="pedido-titulo">Mi pedido</h2>
-      <button class="accion" type="button" data-cerrar-pedido aria-label="Cerrar Mi pedido"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
-    </div>
-    <div class="pedido__cuerpo">
-      <ul class="pedido__lista" data-pedido-lista></ul>
-      <div class="pedido__vacio" data-pedido-vacio>
-        <svg class="icono icono--xl" aria-hidden="true"><use href="#i-pedido"/></svg>
-        <p>Tu pedido está vacío.</p>
-        <a class="btn btn--contorno btn--sm" href="tienda.html">Ir a la tienda</a>
-      </div>
-    </div>
-    <div class="pedido__pie" data-pedido-pie>
-      <p class="pedido__subtotal"><span>Subtotal referencial</span><strong data-pedido-subtotal>S/ 0.00</strong></p>
-      <p class="pedido__nota">Precios referenciales. Te confirmamos stock y precio final por WhatsApp.</p>
-      <button class="btn btn--primario btn--bloque" type="button" data-enviar-pedido><svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>Enviar pedido por WhatsApp</button>
-      <button class="pedido__vaciar" type="button" data-vaciar-pedido>Vaciar pedido</button>
-    </div>
-  </aside>
-
   <!-- === Barra inferior fija (solo móvil) === -->
   <nav class="barra-movil" aria-label="Accesos rápidos">
     <a href="tienda.html"><svg class="icono" aria-hidden="true"><use href="#i-tienda"/></svg><span>Tienda</span></a>
-    <a href="tienda.html" data-abrir-buscar-movil><svg class="icono" aria-hidden="true"><use href="#i-buscar"/></svg><span>Buscar</span></a>
-    <a href="tienda.html" data-abrir-pedido><svg class="icono" aria-hidden="true"><use href="#i-pedido"/></svg><span>Mi pedido</span><span class="contador-pedido" data-contador-pedido data-vacio>0</span></a>
+    <!-- Buscar y Mi pedido desactivados hasta el catálogo de Deltron (ver _archivo/generador/desactivado/) -->
+    <a href="servicios.html" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-soporte"/></svg><span>Servicios</span></a>
+    <a href="contacto.html"><svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg><span>Contacto</span></a>
     <a class="barra-movil__wa" href="https://wa.me/51946050399?text=Hola%20Vertex%20Tech%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios." data-wa="Hola Vertex Tech, quisiera más información sobre sus servicios." target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-whatsapp-oficial"/></svg><span>WhatsApp</span></a>
   </nav>
 

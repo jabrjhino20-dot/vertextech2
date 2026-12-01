@@ -183,13 +183,13 @@ main:focus { outline: none; }
   color: var(--blanco);
 }
 /* Logo oficial: mínimo 120 px de ancho (manual). Sin sombras, contornos ni efectos. */
-/* img/logo-color.png ya viene recortado (sin aire transparente): altura fija y ancho proporcional (4,74:1) */
+/* SVG oficiales (img/logo-blanco.svg en fondos índigo, img/logo-color.svg en fondos claros), sin filtros.
+   v2.4.1: SVG optimizados, con el viewBox ajustado al contenido (sin margen interno): 38 px en móvil y 44 px
+   en escritorio, ancho proporcional y mínimo 120 px (manual). Centrado vertical con el menú (align-self). */
 .logo { align-self: center; }
 .logo__img { display: block; height: 38px; width: auto; min-width: 120px; }
 @media (min-width: 1240px) { .logo__img { height: 44px; } }
 .footer .logo__img { height: 44px; }
-/* Versión blanca del manual para fondos índigo: convierte el PNG oficial a blanco puro (no altera la forma) */
-.logo__img--blanco { filter: brightness(0) invert(1); }
 
 /* ===== 6. BARRA SUPERIOR ===== */
 .cabecera { position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: transform .45s var(--ease); }
@@ -988,6 +988,16 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
 .catalogo__vacio p { margin: 0 0 12px; }
 .catalogo__vacio-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .catalogo__noscript { padding: 24px; background: var(--blanco); border-radius: var(--radio); }
+/* v2.4 · Tienda sin catálogo: categorías que se cotizan por WhatsApp */
+.categorias-tienda { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.categoria-tienda {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; border-radius: var(--radio-lg);
+  background: var(--blanco); border: 1px solid var(--indigo-12); transition: border-color .25s, box-shadow .25s;
+}
+.categoria-tienda:hover { border-color: var(--cian-50); box-shadow: var(--sombra-suave); }
+.categoria-tienda > .icono { width: 48px; height: 48px; padding: 11px; border-radius: 50%; background: var(--cian-18); color: var(--indigo); }
+.categoria-tienda h3 { margin: 0; font-size: 1.125rem; line-height: 1.3; color: var(--indigo); }
+.categoria-tienda .btn { margin-top: auto; max-width: 100%; }
 .tienda-ayuda__inner { display: grid; gap: 28px; padding: 40px 28px; border-radius: var(--radio-lg); background: var(--gris-claro); }
 @media (min-width: 1024px) { .tienda-ayuda__inner { grid-template-columns: 1fr auto; align-items: center; padding: 56px; } }
 .tienda-ayuda h2 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); margin-bottom: 12px; }
